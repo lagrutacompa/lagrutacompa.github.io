@@ -262,9 +262,10 @@ footer a:hover,footer a:focus-visible{color:#ff9c76}
 #sumar .meter .unknown em{display:none}
 #sumar .meter .bar em{
  position:absolute;top:auto;bottom:calc(100% + var(--size)*.28);
- left:var(--avance,0%);right:auto;color:#111;font-family:Arial,sans-serif;font-weight:400;font-style:normal;
- transform:translateX(calc(var(--size)*.46)) rotate(-8deg);
+ left:var(--avance,0%);right:auto;color:#111;font:italic bold clamp(13px,3.6vw,17px)/1.08 Georgia,serif;
+ transform:translateX(calc(var(--size)*.46)) rotate(-10deg);
  transition:left .85s ease-in-out
 }
-#sumar .meter .past .bar em{transform:translateX(calc(-100% - var(--size)*.46)) rotate(-8deg)}
+#sumar .meter .past .bar em{transform:translateX(calc(-100% - var(--size)*.46)) rotate(-10deg)}
 @media(prefers-reduced-motion:reduce){#sumar .meter .bar :is(i,em),#sumar .meter .bar::before{transition:none}}
+@media(max-width:365px){#sumar .meter .bar em{font-size:12px}}
