@@ -219,3 +219,30 @@ i.pos0-50{background-position:0% 50%}
 .castart span{position:absolute;left:2%;bottom:0;font:25cqw/.95 D;color:#f22508;transform:rotate(-10deg) skew(-10deg);white-space:nowrap}
 #inside .beneficios li,#inside .partner li{padding-left:1.62em}
 #inside :is(.beneficios,.partner) li:before{content:'';position:absolute;left:0;top:.49em;width:1.19em;height:.40em;background:#bf210e;clip-path:polygon(0 12%,5% 4%,30% 4%,35% 12%,41% 12%,41% 0,100% 0,94% 33%,84% 62%,74% 81%,62% 95%,40% 100%,40% 54%,34% 54%,29% 63%,4% 63%,0 54%);transform:rotate(-7deg)}
+
+/* Navegación de La Gruta */
+#inicio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 5%;z-index:3}
+#inicio>svg{width:clamp(132px,43vw,168px)}
+#inicio .inicio-gruta{justify-self:end;min-width:44px;display:grid;justify-items:end}
+#inicio .inicio-gruta img{position:static;width:clamp(40px,11vw,50px)}
+.indice{position:relative;justify-self:start}
+.indice summary{display:grid;place-items:center;list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%}
+.indice summary::-webkit-details-marker{display:none}
+.indice summary svg{width:32px;mix-blend-mode:normal}
+.indice summary:hover,.indice[open] summary{color:white;background:#161411}
+.indice [role=navigation]{position:absolute;left:0;top:calc(100% + 8px);width:min(276px,85vw);background:var(--p);border:1px solid;padding:6px 18px;box-shadow:4px 4px #171513}
+.indice a{display:block;font:20px/1.2 Georgia,serif;padding:12px 0;text-decoration:none}
+.indice a+a{border-top:1px solid}
+.indice a:hover,.indice a:focus-visible{color:#b11b08}
+@media(min-width:900px){
+ #brigada picture{position:sticky;top:max(0px,calc((100vh - min(46vw,506px))/2));align-self:start}
+}
+footer a.print{display:grid;align-content:center;gap:8px;font:20px D;text-decoration:none}
+footer .print span{border-bottom:1px solid}
+footer .inicio-gruta,footer .subir{display:block;width:fit-content;margin:16px auto 0}
+footer .sello{margin:0}
+footer a:hover,footer a:focus-visible{color:#ff9c76}
+@media(prefers-reduced-motion:no-preference){
+ .inicio-gruta img,.print img{transition:transform .25s}
+ .inicio-gruta:hover img,.print:hover img{transform:rotate(-4deg) scale(1.045)}
+}

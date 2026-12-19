@@ -52,3 +52,19 @@ if(live){
  setInterval(()=>{if(!document.hidden)updateProgress()},60000)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateProgress()})
 }
+
+const indiceGruta=document.querySelector('details.indice')
+if(indiceGruta){
+ document.addEventListener('click',event=>{
+  if(!indiceGruta.contains(event.target)||event.target.closest('a'))indiceGruta.open=false
+ })
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&indiceGruta.open){
+   indiceGruta.open=false
+   indiceGruta.querySelector('summary').focus()
+  }
+ })
+ indiceGruta.addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!indiceGruta.contains(event.relatedTarget))indiceGruta.open=false
+ })
+}
