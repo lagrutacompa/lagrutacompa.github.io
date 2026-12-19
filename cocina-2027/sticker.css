@@ -31,3 +31,4 @@
  .apoyo-cocina{width:min(82%,660px);padding-block:min(14vw,112px) min(17vw,136px)}
  .lc-nini{touch-action:pan-y pinch-zoom}
 }
+.lc-nini .capa use{pointer-events:visiblePainted;cursor:pointer}
