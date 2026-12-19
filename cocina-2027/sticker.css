@@ -1,0 +1,29 @@
+.apoyo-cocina{position:relative;z-index:3;width:min(86%,660px);margin:clamp(24px,4vw,60px) auto 0}
+.lc-nini{display:block;width:100%;margin:auto;max-width:660px;position:relative;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent;--x:0;--y:0}
+.lc-nini svg{width:100%;height:auto;display:block;overflow:visible}
+.lc-nini .capa,.lc-nini .destello{transform-box:view-box;transform-origin:50% 54%;transition:transform .48s cubic-bezier(.22,.8,.25,1),filter .3s ease;pointer-events:none}
+.lc-nini .frente{transform-origin:52% 75%}
+.lc-nini .destello.izq{transform-origin:23% 58%}
+.lc-nini .destello.der{transform-origin:74% 37%}
+.lc-nini:focus-visible{outline:2px dashed #f93612;outline-offset:10px;border-radius:26px}
+.lc-nini:is(.activo,:focus-visible) .izq{transform:translate(-.8%,.25%) scale(1.14) rotate(-4deg)}
+.lc-nini:is(.activo,:focus-visible) .der{transform:translate(.85%,-.5%) scale(1.115) rotate(4deg)}
+.lc-nini:is(.activo,:focus-visible) .rayos{transform:translate(calc(var(--x)*-5px),calc(var(--y)*-4px));filter:saturate(1.2)}
+.lc-nini:is(.activo,:focus-visible) .persona{transform:translate(calc(var(--x)*3px),calc(-4px + var(--y)*3px)) rotate(-.65deg) scale(1.012)}
+.lc-nini:is(.activo,:focus-visible) .frente{transform:translate(calc(var(--x)*7px),calc(-5px + var(--y)*5px)) rotate(1.85deg) scale(1.045);filter:drop-shadow(0 5px 3px #17090050)}
+.lc-nini:active .frente{transform:scale(.99)}
+@media(prefers-reduced-motion:reduce){.lc-nini .capa,.lc-nini .destello{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .lc-nini .destello{animation:lc-pulso 3.8s ease-in-out infinite}
+ .lc-nini .destello.der{animation-delay:-.3s}
+ .lc-nini .frente{animation:lc-flotar 4.6s ease-in-out -.9s infinite}
+ .lc-nini:is(.pausa,.activo,:focus-visible) :is(.destello,.frente){animation-play-state:paused}
+}
+@keyframes lc-pulso{
+ 0%,100%{scale:1}
+ 50%{scale:1.056}
+}
+@keyframes lc-flotar{
+ 0%,100%{translate:0 0;rotate:0deg;scale:1}
+ 50%{translate:0 -3px;rotate:-.65deg;scale:1.015}
+}
