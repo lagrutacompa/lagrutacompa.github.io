@@ -247,3 +247,16 @@ footer a:hover,footer a:focus-visible{color:#ff9c76}
  .inicio-gruta img,.print img{transition:transform .25s}
  .inicio-gruta:hover img,.print:hover img{transform:rotate(-4deg) scale(1.045)}
 }
+
+#sumar .meter{align-items:center;margin:0 auto;padding-top:0}
+#sumar .meter strong{align-self:center;transform:translateY(7px)}
+#sumar .meter>div{position:relative;padding-bottom:0}
+#sumar .objetivo{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;margin-top:7px;line-height:1.15;font:italic 18px Georgia,serif}
+#sumar .objetivo b{font:25px/1.1 D;color:#c7260b;font-style:normal;letter-spacing:-.02em}
+#sumar .meter em{top:5%;display:block}
+#sumar{padding-bottom:4px}
+@media(max-width:550px){#sumar .objetivo{font-size:15px;gap:5px}#sumar .objetivo b{font-size:21px}#sumar .meter{gap:10px;padding-right:0}#sumar .meter em{top:1%;right:4px}}
+@media(max-width:350px){#sumar .objetivo b{font-size:18px}}
+#sumar .meter+small:empty{display:none}
+#sumar .meter .past em{right:auto;left:0}
+#sumar .meter .unknown em{display:none}

@@ -36,6 +36,8 @@ function setProgress(ratio,label){
  fill.style.setProperty('--avance',Math.min(100,n??0)+'%')
  fill.parentElement.classList.toggle('past',n>=50)
  fill.parentElement.classList.toggle('unknown',n===null)
+ if(n===null)fill.removeAttribute('aria-valuenow')
+ else fill.setAttribute('aria-valuenow',Math.min(100,n))
  caption.textContent=label
 }
 async function updateProgress(){
@@ -43,7 +45,7 @@ async function updateProgress(){
  const res=await fetch('https://boletas.lagruta.org/api/cocina/avance',{cache:'no-store',signal:AbortSignal.timeout(10000)})
  const data=await res.json()
  if(!res.ok||!Number.isFinite(data.ratio)||data.ratio<0)throw Error()
- setProgress(data.ratio,'de la meta de la vaca')
+ setProgress(data.ratio,'')
  }catch{setProgress(null,'Avance temporalmente no disponible')}
 }
 if(live){
